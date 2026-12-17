@@ -1,0 +1,71 @@
+config:
+  target: "http://127.0.0.1:3000"
+  http:
+    timeout: 15
+  phases:
+    - duration: 8
+      arrivalRate: 15
+      name: "Warm-up traffic"
+    - duration: 15
+      arrivalRate: 35
+      name: "Morning rush peak load"
+  variables:
+    studioId:
+      - "studio-01"
+      - "studio-02"
+      - "studio-03"
+      - "studio-04"
+      - "studio-05"
+      - "studio-06"
+    memberId:
+      - "member-0001"
+      - "member-0010"
+      - "member-0025"
+      - "member-0042"
+      - "member-0075"
+      - "member-0100"
+      - "member-0150"
+      - "member-0200"
+      - "member-0250"
+      - "member-0300"
+    lang:
+      - "en"
+      - "hi"
+      - "gu"
+
+scenarios:
+  - name: "Studio Class Schedule (Hot Screen #1)"
+    weight: 50
+    flow:
+      - get:
+          url: "/api/v1/studios/{{ studioId }}/schedule?date=2026-12-15&lang={{ lang }}"
+          expect:
+            - statusCode: 200
+
+  - name: "Member Dashboard (Hot Screen #2)"
+    weight: 25
+    flow:
+      - get:
+          url: "/api/v1/members/{{ memberId }}/dashboard?lang={{ lang }}"
+          expect:
+            - statusCode: 200
+
+  - name: "Studio Directory & Live Occupancy (Hot Screen #3)"
+    weight: 20
+    flow:
+      - get:
+          url: "/api/v1/studios?lang={{ lang }}"
+          expect:
+            - statusCode: 200
+
+  - name: "Floor Check-in + Cache Invalidation + Fresh Read"
+    weight: 5
+    flow:
+      - post:
+          url: "/api/v1/studios/{{ studioId }}/check-in?lang={{ lang }}"
+          json:
+            delta: 1
+      - get:
+          url: "/api/v1/studios/{{ studioId }}?lang={{ lang }}"
+          expect:
+            - statusCode: 200

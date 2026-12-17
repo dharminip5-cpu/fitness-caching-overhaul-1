@@ -1,0 +1,19 @@
+{
+  "name": "fitness-caching-overhaul",
+  "version": "1.0.0",
+  "description": "Stage 3 System Design & Performance: Caching Layer Overhaul for Gym & Yoga Studio Chain with Tag-Based Invalidation, Stampede Protection, and en/hi/gu Localisation",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/db/seed.js",
+    "test": "node --test tests/*.test.js",
+    "loadtest:before": "artillery run loadtests/schedule-and-dashboard.yml --output loadtests/results/before.json",
+    "loadtest:after": "artillery run loadtests/schedule-and-dashboard.yml --output loadtests/results/after.json"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "artillery": "^2.0.21"
+  }
+}

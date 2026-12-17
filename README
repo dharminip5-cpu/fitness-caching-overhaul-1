@@ -1,0 +1,28 @@
+# PranaPulse — Fitness Caching Layer Overhaul
+
+Caching layer, tag-based invalidation engine, `en`/`hi`/`gu` localisation system, and Artillery before/after load-test suite for a multi-branch gym & yoga studio chain.
+
+## Deliverables
+- **Design Document & Architecture Diagram:** [`docs/DESIGN_DOCUMENT.md`](./docs/DESIGN_DOCUMENT.md)
+- **Core Implementation:**
+  - Cache contract & metrics: [`src/cache/CacheStore.js`](./src/cache/CacheStore.js)
+  - In-memory LRU + TTL + O(k) tag index + single-flight stampede protection + version-token race guard: [`src/cache/InMemoryCacheStore.js`](./src/cache/InMemoryCacheStore.js)
+  - Distributed Redis adapter (Lua atomic tag invalidation): [`src/cache/RedisCacheStore.js`](./src/cache/RedisCacheStore.js)
+  - English / Hindi / Gujarati localisation (`0` hard-coded user-facing strings): [`locales/`](./locales) & [`src/i18n/translator.js`](./src/i18n/translator.js)
+  - Domain service & HTTP API: [`src/services/fitnessService.js`](./src/services/fitnessService.js), [`src/server.js`](./src/server.js)
+- **Stale-Data & Localisation Test Suite:** [`tests/cache-store.test.js`](./tests/cache-store.test.js), [`tests/stale-data-and-i18n.test.js`](./tests/stale-data-and-i18n.test.js)
+- **Before / After Load-Test Results:** [`loadtests/results/summary.json`](./loadtests/results/summary.json)
+
+## Quick Start
+
+```bash
+npm install
+npm run seed
+npm test
+npm start
+```
+
+### Run Before/After Artillery Benchmark
+```bash
+node loadtests/run-benchmark.js
+```

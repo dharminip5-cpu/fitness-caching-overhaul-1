@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "locale": "en",
+    "name": "English"
+  },
+  "status": {
+    "OPEN": "Open",
+    "ALMOST_FULL": "Almost Full",
+    "FULL": "Full",
+    "CANCELLED": "Cancelled",
+    "CONFIRMED": "Confirmed",
+    "WAITLISTED": "Waitlisted"
+  },
+  "occupancy": {
+    "LOW": "Quiet",
+    "MODERATE": "Moderate",
+    "HIGH": "Busy",
+    "CROWDED": "At Capacity"
+  },
+  "categories": {
+    "yoga": "Yoga",
+    "hiit": "HIIT",
+    "pilates": "Pilates",
+    "spin": "Indoor Cycling",
+    "strength": "Strength & Conditioning"
+  },
+  "amenities": {
+    "sauna": "Infrared Sauna",
+    "steam": "Steam Room",
+    "yoga_props": "Premium Yoga Props",
+    "showers": "Private Showers",
+    "cafe": "Smoothie & Protein Bar",
+    "parking": "Valet Parking"
+  },
+  "tiers": {
+    "GOLD_UNLIMITED": "Gold All-Access Unlimited",
+    "YOGA_FLEX_10": "Yoga & Mindfulness 10-Pack",
+    "TRIAL_PASS": "7-Day Discovery Pass"
+  },
+  "classes": {
+    "vinyasa_flow": {
+      "title": "Sunrise Vinyasa Flow",
+      "description": "Breath-linked dynamic yoga sequence for mobility and core balance."
+    },
+    "ashtanga_primary": {
+      "title": "Ashtanga Primary Series",
+      "description": "Traditional structured practice building stamina, strength, and focus."
+    },
+    "hiit_burn": {
+      "title": "Metabolic HIIT Burn",
+      "description": "High-intensity interval training alternating strength and cardio bursts."
+    },
+    "reformer_pilates": {
+      "title": "Core Reformer Pilates",
+      "description": "Precision posture and deep core stabilization on reformer machines."
+    },
+    "power_spin": {
+      "title": "Rhythm Power Spin",
+      "description": "Endurance indoor cycling ride synced to high-energy tempo climbs."
+    },
+    "restorative_yin": {
+      "title": "Evening Restorative Yin",
+      "description": "Slow, deep-stretch floor postures to release tension and calm the nervous system."
+    },
+    "kettlebell_strength": {
+      "title": "Functional Kettlebell Strength",
+      "description": "Compound power movements targeting posterior chain and grip endurance."
+    }
+  },
+  "studios": {
+    "bandra_west": {
+      "name": "PranaPulse Bandra West",
+      "city": "Mumbai",
+      "address": "14th Road, Bandra West, Mumbai"
+    },
+    "navrangpura": {
+      "name": "PranaPulse Navrangpura",
+      "city": "Ahmedabad",
+      "address": "CG Road, Navrangpura, Ahmedabad"
+    },
+    "indiranagar": {
+      "name": "PranaPulse Indiranagar",
+      "city": "Bengaluru",
+      "address": "100 Feet Road, Indiranagar, Bengaluru"
+    },
+    "koramangala": {
+      "name": "PranaPulse Koramangala",
+      "city": "Bengaluru",
+      "address": "80 Feet Road, Koramangala, Bengaluru"
+    },
+    "vesu": {
+      "name": "PranaPulse Vesu",
+      "city": "Surat",
+      "address": "VIP Road, Vesu, Surat"
+    },
+    "connaught_place": {
+      "name": "PranaPulse Connaught Place",
+      "city": "New Delhi",
+      "address": "Outer Circle, Connaught Place, New Delhi"
+    },
+    "koregaon_park": {
+      "name": "PranaPulse Koregaon Park",
+      "city": "Pune",
+      "address": "Lane 7, Koregaon Park, Pune"
+    },
+    "jayanagar": {
+      "name": "PranaPulse Jayanagar",
+      "city": "Bengaluru",
+      "address": "4th Block, Jayanagar, Bengaluru"
+    },
+    "alkapuri": {
+      "name": "PranaPulse Alkapuri",
+      "city": "Vadodara",
+      "address": "RC Dutt Road, Alkapuri, Vadodara"
+    },
+    "lower_parel": {
+      "name": "PranaPulse Lower Parel",
+      "city": "Mumbai",
+      "address": "Senapati Bapat Marg, Lower Parel, Mumbai"
+    },
+    "cyber_hub": {
+      "name": "PranaPulse Cyber Hub",
+      "city": "Gurugram",
+      "address": "DLF Cyber City, Gurugram"
+    },
+    "satellite": {
+      "name": "PranaPulse Satellite",
+      "city": "Ahmedabad",
+      "address": "Sarkhej-Gandhinagar Highway, Satellite, Ahmedabad"
+    }
+  },
+  "messages": {
+    "spots_remaining": "{count} spots remaining",
+    "waitlist_count": "{count} on waitlist",
+    "waitlist_promoted": "A spot opened up and {memberName} was promoted from the waitlist.",
+    "booking_confirmed": "Booking confirmed for {classTitle} at {startTime}.",
+    "booking_waitlisted": "Class is full; you are #{position} on the waitlist for {classTitle}.",
+    "booking_cancelled": "Your booking for {classTitle} has been cancelled.",
+    "class_updated": "Class schedule updated successfully.",
+    "occupancy_updated": "Studio floor occupancy is now {current}/{capacity} ({percent}%).",
+    "credits_remaining": "{credits} class credits remaining",
+    "unlimited_access": "Unlimited studio access active"
+  },
+  "errors": {
+    "STUDIO_NOT_FOUND": "Studio '{studioId}' was not found.",
+    "CLASS_NOT_FOUND": "Class '{classId}' was not found.",
+    "MEMBER_NOT_FOUND": "Member '{memberId}' was not found.",
+    "BOOKING_NOT_FOUND": "Booking '{bookingId}' was not found.",
+    "CLASS_CANCELLED": "Cannot book a cancelled class.",
+    "ALREADY_BOOKED": "Member already has an active booking or waitlist entry for this class.",
+    "INVALID_REQUEST": "Invalid request parameters: {reason}.",
+    "INVALID_LOCALE": "Unsupported locale '{locale}'. Supported locales: en, hi, gu.",
+    "INTERNAL_ERROR": "An unexpected server error occurred."
+  }
+}
